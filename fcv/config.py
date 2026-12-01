@@ -10,6 +10,7 @@ DATA_CSV = ROOT / "data_pemain_siap_pakai.csv"
 MODEL_PKL = ROOT / "model_rf_market_value.pkl"
 METRICS_JSON = ROOT / "model_metrics.json"
 CSS_FILE = ROOT / "assets" / "style.css"
+LOGO_FILE = ROOT / "assets" / "fcv-logo.png"
 
 # --------------------------------------------------------------------------
 # PERBAIKAN DATA: kolom `league_name` di CSV sumber rusak.

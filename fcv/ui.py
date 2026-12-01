@@ -5,26 +5,27 @@ memproses markdown lebih dulu (indentasi 4 spasi akan jadi blok kode).
 """
 from __future__ import annotations
 
+from base64 import b64encode
 from html import escape
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from .config import (CARD_STAT_LABEL, CARD_STATS, CSS_FILE, GROUP_LABEL,
+from .config import (CARD_STAT_LABEL, CARD_STATS, CSS_FILE, GROUP_LABEL, LOGO_FILE,
                      TIER_LABEL)
 
-GREEN = "#59e0ad"
-CYAN = "#72c9ee"
-RED = "#ff8c9b"
-DIM = "#b0bed2"
-DIM_2 = "#97a8c0"
-INK = "#eff4fc"
-LIME = "#f2c66d"
+GREEN = "#8fc5a5"
+CYAN = "#7fb3d5"
+RED = "#e88479"
+DIM = "#b7c3c5"
+DIM_2 = "#8fa1a5"
+INK = "#f2f0e8"
+LIME = "#e4bd68"
 # Display font hanya untuk teks >= 16px (judul, angka besar). Tick dan label
 # chart memakai body font karena font condensed pada 11-12px sulit dibaca.
-DISPLAY_FONT = "Barlow Semi Condensed, Arial Narrow, sans-serif"
-BODY_FONT = "Inter, Segoe UI, system-ui, sans-serif"
+DISPLAY_FONT = "Archivo, Arial, sans-serif"
+BODY_FONT = "Manrope, Segoe UI, system-ui, sans-serif"
 
 # Modebar Plotly (kamera, zoom, pan) menumpuk judul & legenda di kanan atas,
 # jadi disembunyikan; interaksi hover/zoom masih jalan.
@@ -114,16 +115,19 @@ def tab_intro(html: str) -> None:
 
 
 def app_header(dq, model_note: str) -> None:
+    logo = b64encode(LOGO_FILE.read_bytes()).decode("ascii")
     st.markdown(
         '<header class="fc-top"><div class="fc-top__identity">'
-        '<div class="fc-top__mark" aria-hidden="true">FCV</div><div>'
+        f'<img class="fc-top__mark" src="data:image/png;base64,{logo}" alt="" '
+        'width="80" height="80"><div>'
+        '<div class="fc-top__kicker"><i></i> Recruitment intelligence</div>'
         '<h1 class="fc-top__title">Football Valuation Centre</h1>'
-        '<div class="fc-top__sub">Kenali profil. Bandingkan nilai. Temukan kandidat.</div></div></div>'
+        '<div class="fc-top__sub">Profil pemain, sinyal pasar, dan keputusan rekrutmen dalam satu ruang analisis.</div></div></div>'
         '<div class="fc-top__stats" role="group" aria-label="Ringkasan dataset">'
-        f'<div class="fc-top__pill">Snapshot <b>{count(dq.rows_used)}</b></div>'
-        f'<div class="fc-top__pill">Pemain <b>{count(dq.players)}</b></div>'
-        f'<div class="fc-top__pill">Liga <b>{dq.leagues_after}</b></div>'
-        f'<div class="fc-top__pill">Median error <b>{escape(model_note)}</b></div>'
+        f'<div class="fc-top__pill"><span>Snapshot</span><b>{count(dq.rows_used)}</b><small>observasi</small></div>'
+        f'<div class="fc-top__pill"><span>Pemain</span><b>{count(dq.players)}</b><small>profil unik</small></div>'
+        f'<div class="fc-top__pill"><span>Liga</span><b>{dq.leagues_after}</b><small>kompetisi</small></div>'
+        f'<div class="fc-top__pill"><span>Median error</span><b>{escape(model_note)}</b><small>holdout</small></div>'
         "</div></header>",
         unsafe_allow_html=True,
     )
@@ -287,7 +291,7 @@ def _dark(fig: go.Figure, height: int = 340, legend: bool = False) -> go.Figure:
         legend=dict(orientation="h", yanchor="bottom", y=1.06, x=0,
                     bgcolor="rgba(0,0,0,0)", itemsizing="constant",
                     font=dict(family=BODY_FONT, size=12, color=DIM)),
-        hoverlabel=dict(bgcolor="#0a0f1e", bordercolor="rgba(255,255,255,.2)",
+        hoverlabel=dict(bgcolor="#13252d", bordercolor="rgba(255,255,255,.18)",
                         font=dict(family=BODY_FONT, size=12, color=INK)),
     )
     axis = dict(gridcolor="rgba(255,255,255,.06)", zerolinecolor="rgba(255,255,255,.12)",
@@ -314,7 +318,7 @@ def radar(row: pd.Series, benchmark: pd.Series | None = None,
         ))
     fig.add_trace(go.Scatterpolar(
         r=values + values[:1], theta=labels + labels[:1], name=str(row["short_name"]),
-        line=dict(color=GREEN, width=2.6), fill="toself", fillcolor="rgba(0,245,160,.22)",
+        line=dict(color=GREEN, width=2.6), fill="toself", fillcolor="rgba(143,197,165,.20)",
     ))
     fig.update_layout(polar=dict(
         bgcolor="rgba(255,255,255,.02)",
@@ -354,8 +358,8 @@ def age_curve_chart(curve: pd.DataFrame, peak: int) -> go.Figure:
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=curve["age"], y=curve["p90_value_m"], name="Persentil 90",
-        line=dict(color="rgba(25,211,250,.45)", width=1.5, dash="dot"),
-        fill="tozeroy", fillcolor="rgba(25,211,250,.06)",
+        line=dict(color="rgba(127,179,213,.55)", width=1.5, dash="dot"),
+        fill="tozeroy", fillcolor="rgba(127,179,213,.07)",
     ))
     fig.add_trace(go.Scatter(
         x=curve["age"], y=curve["median_value_m"], name="Median",
@@ -402,7 +406,7 @@ def importance_chart(imp: pd.DataFrame, labels: dict[str, str], top: int = 12) -
     head = imp.head(top).iloc[::-1]
     fig = go.Figure(go.Bar(
         x=head["share"], y=[labels.get(f, f) for f in head["feature"]], orientation="h",
-        marker=dict(color=head["share"], colorscale=[[0, "#1d5f7a"], [.5, CYAN], [1, GREEN]],
+        marker=dict(color=head["share"], colorscale=[[0, "#315d6b"], [.5, CYAN], [1, GREEN]],
                     line=dict(width=0)),
         text=[f"{v:.1f}%" for v in head["share"]], textposition="outside",
         textfont=dict(family=BODY_FONT, size=11, color=DIM),
@@ -428,7 +432,7 @@ def compare_bars(a: pd.Series, b: pd.Series) -> go.Figure:
 
 def value_hist(dist: pd.DataFrame, marker: float | None = None) -> go.Figure:
     fig = go.Figure(go.Bar(x=dist["value_eur"], y=dist["count"],
-                           marker=dict(color="rgba(0,245,160,.55)"),
+                           marker=dict(color="rgba(143,197,165,.62)"),
                            hovertemplate="±%{x:,.0f} €<br>%{y} pemain<extra></extra>"))
     if marker:
         fig.add_vline(x=marker, line=dict(color=LIME, width=2))

@@ -1,6 +1,8 @@
 <div align="center">
 
-# ⚽ Football Valuation Centre
+<img src="assets/fcv-logo.png" width="96" height="96" alt="">
+
+# Football Valuation Centre
 
 **Dashboard scouting & valuasi harga pasar pemain sepak bola, dengan antarmuka bergaya EA FC Ultimate Team.**
 

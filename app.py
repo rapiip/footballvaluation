@@ -16,10 +16,10 @@ import streamlit as st
 from fcv import data as fcv_data
 from fcv import insights, ratings, ui
 from fcv import model as fcv_model
-from fcv.config import (ATTR_LABEL, CARD_STATS, GROUP_LABEL, STAT_DETAIL,
+from fcv.config import (ATTR_LABEL, CARD_STATS, GROUP_LABEL, LOGO_FILE, STAT_DETAIL,
                         TIER_LABEL)
 
-st.set_page_config(page_title="Football Valuation Centre", page_icon="⚽",
+st.set_page_config(page_title="Football Valuation Centre", page_icon=str(LOGO_FILE),
                    layout="wide")
 
 
@@ -447,7 +447,7 @@ def render_audit() -> None:
 
 
 # ----------------------------------------------------------------- render
-TABS = st.tabs(["PLAYER HUB", "MARKET SCANNER", "HEAD TO HEAD", "INSIGHTS", "DATA AUDIT"])
+TABS = st.tabs(["Player Hub", "Market Scanner", "Head to Head", "Insights", "Data Audit"])
 with TABS[0]:
     picked_label, player_key, selected = render_player_picker()
     group_peers = LATEST.loc[LATEST["position_group"] == selected["position_group"]]

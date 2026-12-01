@@ -26,8 +26,8 @@ def test_app_runs_without_exception(app: AppTest):
 
 def test_all_tabs_present(app: AppTest):
     labels = [t.label for t in app.tabs]
-    assert labels == ["PLAYER HUB", "MARKET SCANNER", "HEAD TO HEAD", "INSIGHTS",
-                      "DATA AUDIT"]
+    assert labels == ["Player Hub", "Market Scanner", "Head to Head", "Insights",
+                      "Data Audit"]
 
 
 def test_controls_belong_to_their_results(app: AppTest):
