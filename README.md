@@ -153,7 +153,7 @@ joblib), jadi tidak perlu unduh atau latih apa pun lebih dulu.
 ### Perintah lain
 
 ```bash
-python -m pytest tests -q            # 33 test, ~4 detik
+python -m pytest tests -q            # 43 test, ~12 detik
 python scripts/evaluate_model.py     # hitung ulang model_metrics.json
 python scripts/train_model.py        # latih ulang model dari CSV
 python -m streamlit run legacy_app.py  # app versi awal, untuk pembanding
@@ -176,8 +176,8 @@ footballvaluation/
 │   ├── evaluate_model.py       # holdout group-aware -> model_metrics.json
 │   └── train_model.py          # latih ulang model dari CSV
 ├── tests/
-│   ├── test_fcv.py             # 28 test logika + integrasi data nyata
-│   └── test_app_smoke.py       # 5 test: app render tanpa exception (AppTest)
+│   ├── test_fcv.py             # 33 test logika + integrasi data nyata
+│   └── test_app_smoke.py       # 10 test: app render tanpa exception (AppTest)
 ├── data_pemain_siap_pakai.csv  # 26.397 baris × 30 kolom
 ├── model_rf_market_value.pkl   # Random Forest 100 pohon, 28 MB
 └── model_metrics.json          # hasil evaluasi holdout

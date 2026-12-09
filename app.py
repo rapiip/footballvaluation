@@ -1,6 +1,6 @@
 """Football Valuation Centre — scouting & market value intelligence.
 
-Tampilan bergaya EA FC Ultimate Team di atas dataset 26.397 snapshot pemain
+Tampilan bergaya EA FC Ultimate Team di atas dataset 26.397 baris mentah (26.396 outfield)
 lima liga (plus liga lain yang labelnya diperbaiki) dan model Random Forest.
 
 Jalankan:  streamlit run app.py
