@@ -43,7 +43,7 @@ def get_importance():
 
 try:
     DF, DQ = get_dataset()
-except FileNotFoundError as exc:
+except (FileNotFoundError, ValueError) as exc:
     st.error(f"Berkas data/model tidak ditemukan: {exc}")
     st.stop()
 

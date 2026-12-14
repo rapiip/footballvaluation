@@ -9,7 +9,8 @@ import pytest
 
 from fcv import data as fcv_data
 from fcv import insights, ratings, ui
-from fcv.config import CARD_STATS
+from fcv import model as fcv_model
+from fcv.config import CARD_STATS, MODEL_PKL, MODEL_SHA256
 
 
 def make_row(**over) -> dict:
@@ -272,7 +273,8 @@ def test_age_curve_has_a_plausible_peak(real_dataset):
     (181_500_000, "€181,5 jt"),
     (2_600_000, "€2,6 jt"),
     (850_000, "€850 rb"),
-    (1_450_000_000, "€1,45 M"),
+    (1_450_000_000, "€1,45 Miliar"),
+    (56_550_000_000, "€56,55 Miliar"),
     (-15_000_000, "−€15,0 jt"),
     (-420_000, "−€420 rb"),
 ])
@@ -346,3 +348,39 @@ def test_player_card_html_is_single_line_and_escaped():
     assert "<script>" not in html
     assert "fc-card--gold" in html
     assert ">88<" in html
+
+
+# ------------------------------------------------------- integritas model
+def test_verify_model_sha256_matches_shipped_model():
+    assert fcv_model.verify_model_sha256(MODEL_PKL, MODEL_SHA256) == MODEL_SHA256
+
+
+def test_load_model_rejects_checksum_mismatch_before_joblib(tmp_path, monkeypatch):
+    fake_pkl = tmp_path / "tampered.pkl"
+    fake_pkl.write_bytes(b"not-a-valid-pickle")
+
+    called = False
+
+    def fail_if_called(_path):
+        nonlocal called
+        called = True
+        return None
+
+    monkeypatch.setattr(fcv_model.joblib, "load", fail_if_called)
+
+    with pytest.raises(ValueError, match="Integritas model gagal diverifikasi"):
+        fcv_model.load_model(fake_pkl, expected_sha256="0" * 64)
+    assert called is False
+
+
+def test_load_model_accepts_valid_checksum(tmp_path, monkeypatch):
+    valid_pkl = tmp_path / "valid.pkl"
+    payload = b"dummy-model-bytes"
+    valid_pkl.write_bytes(payload)
+    digest = fcv_model.compute_sha256(valid_pkl)
+
+    loaded = []
+    monkeypatch.setattr(fcv_model.joblib, "load", lambda p: loaded.append(p) or "ok")
+
+    assert fcv_model.load_model(valid_pkl, expected_sha256=digest) == "ok"
+    assert loaded == [valid_pkl]

@@ -153,10 +153,9 @@ joblib), jadi tidak perlu unduh atau latih apa pun lebih dulu.
 ### Perintah lain
 
 ```bash
-python -m pytest tests -q            # 43 test, ~12 detik
+python -m pytest tests -q            # 47 test, ~12 detik
 python scripts/evaluate_model.py     # hitung ulang model_metrics.json
 python scripts/train_model.py        # latih ulang model dari CSV
-python -m streamlit run legacy_app.py  # app versi awal, untuk pembanding
 ```
 
 ## Struktur proyek

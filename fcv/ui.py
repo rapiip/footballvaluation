@@ -51,7 +51,7 @@ def money(eur: float) -> str:
     sign = "−" if eur < 0 else ""
     juta = abs(eur) / 1_000_000
     if juta >= 1000:
-        body = f"€{juta / 1000:,.2f} M".replace(",", "@").replace(".", ",").replace("@", ".")
+        body = f"€{juta / 1000:,.2f} Miliar".replace(",", "@").replace(".", ",").replace("@", ".")
     elif juta >= 1:
         body = f"€{juta:,.1f} jt".replace(",", "@").replace(".", ",").replace("@", ".")
     else:

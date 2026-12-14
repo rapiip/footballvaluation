@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 DATA_CSV = ROOT / "data_pemain_siap_pakai.csv"
 MODEL_PKL = ROOT / "model_rf_market_value.pkl"
+MODEL_SHA256 = "561e7beecad2141f5b84fef6cccf0452da1000f252d55555b1de2a3f69cb1c67"
 METRICS_JSON = ROOT / "model_metrics.json"
 CSS_FILE = ROOT / "assets" / "style.css"
 LOGO_FILE = ROOT / "assets" / "fcv-logo.png"
